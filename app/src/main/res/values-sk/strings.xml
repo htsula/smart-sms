@@ -104,12 +104,9 @@
     <string name="unable_to_save_message">Nepodarilo sa uložiť správu do databázy telefónu</string>
     <string name="error_service_is_unavailable">Nepodarilo sa odoslať správu, služba nedostupná</string>
     <string name="error_radio_turned_off">Nepodarilo sa odoslať správu, rádio vypnuté</string>
-    <string name="carrier_send_error">Nepodarilo sa odoslať správu, chyba operátora</string>
-    <string name="unknown_error_occurred_sending_message">Nepodarilo sa odoslať správu, chyba: %d</string>
     <string name="invalid_short_code">Nie je možné odpovedať takýmto krátkym kódom</string>
     <string name="invalid_short_code_desc">Odpovedať je možné iba krátkym kódom obsahujúcim čísla ako \"503501\", ale nie kódom obsahujúcim písmená a čísla ako \"AB-CD0\".</string>
     <string name="attachment_sized_exceeds_max_limit">Veľkosť prílohy presahuje maximálny limit MMS</string>
-    <string name="sim_card_not_available">SIM karta nie je k dispozícií</string>
     <string name="couldnt_download_mms">Nepodarilo sa stiahnuť MMS</string>
     <string name="app_launcher_name">Správy</string>
     <string name="enable_custom_notifications">Povoliť vlastné oznámenia</string>

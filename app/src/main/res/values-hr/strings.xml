@@ -104,12 +104,9 @@
     <string name="unable_to_save_message">Nije moguće spremiti poruku u bazu podataka telefoniranja</string>
     <string name="error_service_is_unavailable">Nije bilo moguće poslati poruku, usluga je nedostupna</string>
     <string name="error_radio_turned_off">Nije bilo moguće poslati poruku, radio je isključen</string>
-    <string name="carrier_send_error">Nije bilo moguće poslati poruku, greška operatera</string>
-    <string name="unknown_error_occurred_sending_message">Nije bilo moguće poslati poruku, šifra greške: %d</string>
     <string name="invalid_short_code">Nije moguće odgovoriti na takve kratke kodove</string>
     <string name="invalid_short_code_desc">Možeš odgovoriti samo na kratke kodove s brojevima poput „503501”, ali ne i na kodove koji sadrže slova i brojke poput „AB-CD0”.</string>
     <string name="attachment_sized_exceeds_max_limit">Veličina privitka premašuje maksimalno ograničenje MMS-a</string>
-    <string name="sim_card_not_available">SIM kartica nije dostupna</string>
     <string name="app_launcher_name">Poruke</string>
     <string name="couldnt_download_mms">Nije bilo moguće preuzeti MMS</string>
     <string name="enable_custom_notifications">Omogući prilagođene obavijesti</string>
