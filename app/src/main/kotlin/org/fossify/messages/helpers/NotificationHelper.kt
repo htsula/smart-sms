@@ -27,6 +27,7 @@ import org.fossify.messages.receivers.CopyOtpReceiver
 import org.fossify.messages.receivers.DeleteSmsReceiver
 import org.fossify.messages.receivers.DirectReplyReceiver
 import org.fossify.messages.receivers.MarkAsReadReceiver
+import org.fossify.messages.receivers.MarkSpamReceiver
 
 class NotificationHelper(private val context: Context) {
 
@@ -45,7 +46,8 @@ class NotificationHelper(private val context: Context) {
         threadId: Long,
         bitmap: Bitmap?,
         sender: String?,
-        alertOnlyOnce: Boolean = false
+        alertOnlyOnce: Boolean = false,
+        showMarkSpam: Boolean = false,
     ) {
         val hasCustomNotifications =
             context.config.customNotifications.contains(threadId.toString())
@@ -92,40 +94,10 @@ class NotificationHelper(private val context: Context) {
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
 
-        var replyAction: NotificationCompat.Action? = null
         val isNoReplySms = isShortCodeWithLetters(address)
-        if (!isNoReplySms) {
-            val replyLabel = context.getString(R.string.reply)
-            val remoteInput = RemoteInput.Builder(REPLY)
-                .setLabel(replyLabel)
-                .build()
+        val replyAction = buildReplyAction(address, threadId, notificationId)
 
-            val replyIntent = Intent(context, DirectReplyReceiver::class.java).apply {
-                putExtra(THREAD_ID, threadId)
-                putExtra(THREAD_NUMBER, address)
-            }
-
-            val replyPendingIntent =
-                PendingIntent.getBroadcast(
-                    context.applicationContext,
-                    notificationId,
-                    replyIntent,
-                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE
-                )
-            replyAction = NotificationCompat.Action.Builder(
-                R.drawable.ic_send_vector,
-                replyLabel,
-                replyPendingIntent
-            )
-                .addRemoteInput(remoteInput)
-                .build()
-        }
-
-        val largeIcon = bitmap ?: if (sender != null) {
-            SimpleContactsHelper(context).getContactLetterIcon(sender)
-        } else {
-            null
-        }
+        val largeIcon = bitmap ?: getLetterIcon(sender)
         val builder = NotificationCompat.Builder(context, notificationChannelId).apply {
             when (context.config.lockScreenVisibilitySetting) {
                 LOCK_SCREEN_SENDER_MESSAGE -> {
@@ -172,6 +144,67 @@ class NotificationHelper(private val context: Context) {
             ).setChannelId(notificationChannelId)
         }
 
+        addOtpOrMarkSpamAction(builder, notificationChannelId, notificationId, threadId, body, showMarkSpam)
+
+        var shortcut = context.shortcutHelper.getShortcut(threadId)
+        if (shortcut == null) {
+            ensureBackgroundThread {
+                shortcut = context.shortcutHelper.createOrUpdateShortcut(threadId)
+                builder.setShortcutInfo(shortcut)
+                notificationManager.notify(notificationId, builder.build())
+                context.shortcutHelper.reportReceiveMessageUsage(threadId)
+            }
+        } else {
+            builder.setShortcutInfo(shortcut)
+            notificationManager.notify(notificationId, builder.build())
+            ensureBackgroundThread {
+                context.shortcutHelper.reportReceiveMessageUsage(threadId)
+            }
+        }
+    }
+
+    private fun getLetterIcon(sender: String?): Bitmap? {
+        return sender?.let { SimpleContactsHelper(context).getContactLetterIcon(it) }
+    }
+
+    private fun buildReplyAction(address: String, threadId: Long, notificationId: Int): NotificationCompat.Action? {
+        if (isShortCodeWithLetters(address)) return null
+
+        val replyLabel = context.getString(R.string.reply)
+        val remoteInput = RemoteInput.Builder(REPLY)
+            .setLabel(replyLabel)
+            .build()
+
+        val replyIntent = Intent(context, DirectReplyReceiver::class.java).apply {
+            putExtra(THREAD_ID, threadId)
+            putExtra(THREAD_NUMBER, address)
+        }
+
+        val replyPendingIntent =
+            PendingIntent.getBroadcast(
+                context.applicationContext,
+                notificationId,
+                replyIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE
+            )
+        return NotificationCompat.Action.Builder(
+            R.drawable.ic_send_vector,
+            replyLabel,
+            replyPendingIntent
+        )
+            .addRemoteInput(remoteInput)
+            .build()
+    }
+
+    /** Adds "Copy code" for one-time passcodes, else "Mark spam" if requested. Android shows at most three actions. */
+    private fun addOtpOrMarkSpamAction(
+        builder: NotificationCompat.Builder,
+        channelId: String,
+        notificationId: Int,
+        threadId: Long,
+        body: String,
+        showMarkSpam: Boolean,
+    ) {
         val otp = extractOtp(body)
         if (otp != null) {
             val copyOtpIntent = Intent(context, CopyOtpReceiver::class.java).apply {
@@ -189,23 +222,23 @@ class NotificationHelper(private val context: Context) {
                 org.fossify.commons.R.drawable.ic_copy_vector,
                 context.getString(R.string.copy_code),
                 copyOtpPendingIntent
-            ).setChannelId(notificationChannelId)
-        }
-
-        var shortcut = context.shortcutHelper.getShortcut(threadId)
-        if (shortcut == null) {
-            ensureBackgroundThread {
-                shortcut = context.shortcutHelper.createOrUpdateShortcut(threadId)
-                builder.setShortcutInfo(shortcut)
-                notificationManager.notify(notificationId, builder.build())
-                context.shortcutHelper.reportReceiveMessageUsage(threadId)
+            ).setChannelId(channelId)
+        } else if (showMarkSpam) {
+            val markSpamIntent = Intent(context, MarkSpamReceiver::class.java).apply {
+                action = MARK_SPAM
+                putExtra(THREAD_ID, threadId)
             }
-        } else {
-            builder.setShortcutInfo(shortcut)
-            notificationManager.notify(notificationId, builder.build())
-            ensureBackgroundThread {
-                context.shortcutHelper.reportReceiveMessageUsage(threadId)
-            }
+            val markSpamPendingIntent = PendingIntent.getBroadcast(
+                context,
+                notificationId,
+                markSpamIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            builder.addAction(
+                org.fossify.commons.R.drawable.ic_block_vector,
+                context.getString(R.string.mark_spam),
+                markSpamPendingIntent
+            ).setChannelId(channelId)
         }
     }
 

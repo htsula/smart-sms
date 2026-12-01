@@ -179,6 +179,7 @@ class MainActivity : SimpleActivity() {
             when (menuItem.itemId) {
                 R.id.show_recycle_bin -> launchRecycleBin()
                 R.id.show_archived -> launchArchivedConversations()
+                R.id.show_spam -> launchSpamConversations()
                 R.id.settings -> launchSettings()
                 R.id.about -> launchAbout()
                 else -> return@setOnMenuItemClickListener false
@@ -295,7 +296,7 @@ class MainActivity : SimpleActivity() {
             }
 
             val archived = try {
-                conversationsDB.getAllArchived()
+                conversationsDB.getAllArchived() + conversationsDB.getAllSpam()
             } catch (_: Exception) {
                 listOf()
             }
@@ -619,6 +620,11 @@ class MainActivity : SimpleActivity() {
     private fun launchArchivedConversations() {
         hideKeyboard()
         startActivity(Intent(applicationContext, ArchivedConversationsActivity::class.java))
+    }
+
+    private fun launchSpamConversations() {
+        hideKeyboard()
+        startActivity(Intent(applicationContext, SpamConversationsActivity::class.java))
     }
 
     private fun launchSettings() {

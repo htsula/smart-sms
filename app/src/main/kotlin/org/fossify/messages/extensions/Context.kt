@@ -65,6 +65,7 @@ import org.fossify.messages.interfaces.ConversationsDao
 import org.fossify.messages.interfaces.DraftsDao
 import org.fossify.messages.interfaces.MessageAttachmentsDao
 import org.fossify.messages.interfaces.MessagesDao
+import org.fossify.messages.interfaces.SpamStatusDao
 import org.fossify.messages.messaging.MessagingUtils
 import org.fossify.messages.messaging.MessagingUtils.Companion.ADDRESS_SEPARATOR
 import org.fossify.messages.messaging.SmsSender
@@ -99,6 +100,9 @@ val Context.messagesDB: MessagesDao
 
 val Context.draftsDB: DraftsDao
     get() = getMessagesDB().DraftsDao()
+
+val Context.spamStatusDB: SpamStatusDao
+    get() = getMessagesDB().SpamStatusDao()
 
 val Context.notificationHelper
     get() = NotificationHelper(this)
@@ -1067,6 +1071,7 @@ fun Context.showReceivedMessageNotification(
     body: String,
     threadId: Long,
     bitmap: Bitmap?,
+    showMarkSpam: Boolean = false,
 ) {
     Handler(Looper.getMainLooper()).post {
         notificationHelper.showMessageNotification(
@@ -1076,7 +1081,8 @@ fun Context.showReceivedMessageNotification(
             body = body,
             threadId = threadId,
             bitmap = bitmap,
-            sender = senderName
+            sender = senderName,
+            showMarkSpam = showMarkSpam
         )
     }
 }

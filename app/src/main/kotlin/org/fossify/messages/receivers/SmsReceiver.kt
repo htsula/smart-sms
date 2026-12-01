@@ -12,6 +12,7 @@ import org.fossify.commons.helpers.SimpleContactsHelper
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.models.PhoneNumber
 import org.fossify.commons.models.SimpleContact
+import org.fossify.messages.extensions.config
 import org.fossify.messages.extensions.getConversations
 import org.fossify.messages.extensions.getNameFromAddress
 import org.fossify.messages.extensions.getNotificationBitmap
@@ -21,10 +22,17 @@ import org.fossify.messages.extensions.insertOrUpdateConversation
 import org.fossify.messages.extensions.messagesDB
 import org.fossify.messages.extensions.shouldUnarchive
 import org.fossify.messages.extensions.showReceivedMessageNotification
+import org.fossify.messages.extensions.spamStatusDB
 import org.fossify.messages.extensions.updateConversationArchivedStatus
 import org.fossify.messages.helpers.ReceiverUtils.isMessageFilteredOut
+import org.fossify.messages.helpers.extractOtp
 import org.fossify.messages.helpers.refreshConversations
 import org.fossify.messages.helpers.refreshMessages
+import org.fossify.messages.helpers.spam.SpamDecision
+import org.fossify.messages.helpers.spam.SpamModelStore
+import org.fossify.messages.helpers.spam.decideSpam
+import org.fossify.messages.helpers.spam.setThreadSpamStatus
+import org.fossify.messages.helpers.spam.threadHasOutgoing
 import org.fossify.messages.models.Message
 
 class SmsReceiver : BroadcastReceiver() {
@@ -100,6 +108,15 @@ class SmsReceiver : BroadcastReceiver() {
             subscriptionId = subscriptionId
         )
 
+        // decided before the conversation row is written so a spam thread never flashes into the inbox
+        val spamDecision = getSpamDecision(context, address, body, threadId)
+        if (spamDecision == SpamDecision.AUTO_SPAM) {
+            try {
+                context.setThreadSpamStatus(threadId, true)
+            } catch (_: Exception) {
+            }
+        }
+
         context.getConversations(threadId).firstOrNull()?.let { conv ->
             runCatching { context.insertOrUpdateConversation(conv) }
         }
@@ -143,6 +160,8 @@ class SmsReceiver : BroadcastReceiver() {
 
         refreshMessages()
         refreshConversations()
+        if (spamDecision != SpamDecision.ALLOW) return
+
         context.showReceivedMessageNotification(
             messageId = newMessageId,
             isMms = false,
@@ -150,7 +169,40 @@ class SmsReceiver : BroadcastReceiver() {
             senderName = senderName,
             body = body,
             threadId = threadId,
-            bitmap = bitmap
+            bitmap = bitmap,
+            showMarkSpam = senderName == address
         )
+    }
+
+    private fun getSpamDecision(context: Context, address: String, body: String, threadId: Long): SpamDecision {
+        val status = try {
+            context.spamStatusDB.get(threadId)?.isSpam
+        } catch (_: Exception) {
+            null
+        }
+        val enabled = context.config.spamFilterEnabled
+        val model = if (enabled && status == null) SpamModelStore.getReadyModel(context) else null
+        // contact and reply lookups are only worth doing when the classifier could actually act
+        val needsChecks = model != null
+        val hasOutgoing = needsChecks && context.threadHasOutgoing(threadId)
+        val isContact = needsChecks && !hasOutgoing && isSavedContact(context, address)
+
+        return decideSpam(
+            filterEnabled = enabled,
+            modelReady = model != null,
+            spamStatus = status,
+            hasOutgoing = hasOutgoing,
+            isContact = isContact,
+            hasOtp = needsChecks && extractOtp(body) != null,
+            threshold = context.config.spamThreshold,
+            score = { model?.score(body) ?: Double.NEGATIVE_INFINITY }
+        )
+    }
+
+    private fun isSavedContact(context: Context, address: String): Boolean {
+        // anything but a definite "not found" counts as a contact, so uncertain senders are never filtered
+        return context.getMyContactsCursor(favoritesOnly = false, withPhoneNumbersOnly = true).use { privateCursor ->
+            SimpleContactsHelper(context).existsSync(address, privateCursor) != ContactLookupResult.NotFound
+        }
     }
 }

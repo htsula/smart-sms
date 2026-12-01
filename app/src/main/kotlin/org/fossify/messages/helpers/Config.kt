@@ -3,6 +3,7 @@ package org.fossify.messages.helpers
 import android.content.Context
 import org.fossify.commons.helpers.BaseConfig
 import org.fossify.messages.extensions.getDefaultKeyboardHeight
+import org.fossify.messages.helpers.spam.SpamThreshold
 import org.fossify.messages.models.Conversation
 
 class Config(context: Context) : BaseConfig(context) {
@@ -151,4 +152,12 @@ class Config(context: Context) : BaseConfig(context) {
         get() = prefs.getBoolean(KEEP_CONVERSATIONS_ARCHIVED, false)
         set(keepConversationsArchived) = prefs.edit()
             .putBoolean(KEEP_CONVERSATIONS_ARCHIVED, keepConversationsArchived).apply()
+
+    var spamFilterEnabled: Boolean
+        get() = prefs.getBoolean(SPAM_FILTER_ENABLED, false)
+        set(spamFilterEnabled) = prefs.edit().putBoolean(SPAM_FILTER_ENABLED, spamFilterEnabled).apply()
+
+    var spamThreshold: Double
+        get() = prefs.getFloat(SPAM_THRESHOLD, SpamThreshold.DEFAULT_THRESHOLD.toFloat()).toDouble()
+        set(spamThreshold) = prefs.edit().putFloat(SPAM_THRESHOLD, spamThreshold.toFloat()).apply()
 }

@@ -19,6 +19,7 @@ import org.fossify.messages.extensions.getNameFromAddress
 import org.fossify.messages.extensions.insertOrUpdateConversation
 import org.fossify.messages.extensions.shouldUnarchive
 import org.fossify.messages.extensions.showReceivedMessageNotification
+import org.fossify.messages.extensions.spamStatusDB
 import org.fossify.messages.extensions.updateConversationArchivedStatus
 import org.fossify.messages.helpers.ReceiverUtils.isMessageFilteredOut
 import org.fossify.messages.helpers.refreshConversations
@@ -82,15 +83,25 @@ class MmsReceiver : MmsReceivedReceiver() {
             context.getNameFromAddress(address, it)
         }
 
-        context.showReceivedMessageNotification(
-            messageId = mms.id,
-            isMms = true,
-            address = address,
-            senderName = senderName,
-            body = mms.body,
-            threadId = mms.threadId,
-            bitmap = glideBitmap
-        )
+        // MMS is not classified, but a thread already in the Spam folder stays silent
+        val isSpamThread = try {
+            context.spamStatusDB.get(mms.threadId)?.isSpam == true
+        } catch (_: Exception) {
+            false
+        }
+        if (!isSpamThread) {
+            val isGroup = senderName == address && isGroupThread(context, mms)
+            context.showReceivedMessageNotification(
+                messageId = mms.id,
+                isMms = true,
+                address = address,
+                senderName = senderName,
+                body = mms.body,
+                threadId = mms.threadId,
+                bitmap = glideBitmap,
+                showMarkSpam = senderName == address && !isGroup
+            )
+        }
 
         val conversation = context.getConversations(mms.threadId).firstOrNull() ?: return
         runCatching { context.insertOrUpdateConversation(conversation) }
@@ -99,5 +110,10 @@ class MmsReceiver : MmsReceivedReceiver() {
         }
         refreshMessages()
         refreshConversations()
+    }
+
+    private fun isGroupThread(context: Context, mms: Message): Boolean {
+        val conversation = context.getConversations(mms.threadId).firstOrNull()
+        return conversation?.isGroupConversation ?: (mms.participants.size > 1)
     }
 }

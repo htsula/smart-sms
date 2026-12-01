@@ -27,6 +27,8 @@ const val MMS_FILE_SIZE_LIMIT = "mms_file_size_limit"
 const val PINNED_CONVERSATIONS = "pinned_conversations"
 const val BLOCKED_KEYWORDS = "blocked_keywords"
 const val LAST_BLOCKED_KEYWORD_EXPORT_PATH = "last_blocked_keyword_export_path"
+const val SPAM_FILTER_ENABLED = "spam_filter_enabled"
+const val SPAM_THRESHOLD = "spam_threshold"
 const val EXPORT_SMS = "export_sms"
 const val EXPORT_MMS = "export_mms"
 const val JSON_FILE_EXTENSION = ".json"
@@ -54,6 +56,7 @@ private const val PATH = "org.fossify.org.fossify.messages.action."
 const val MARK_AS_READ = PATH + "mark_as_read"
 const val REPLY = PATH + "reply"
 const val COPY_OTP = PATH + "copy_otp"
+const val MARK_SPAM = PATH + "mark_spam"
 
 // view types for the thread list view
 const val THREAD_DATE_TIME = 1

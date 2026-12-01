@@ -11,6 +11,7 @@
     <string name="start_conversation">Start a conversation</string>
     <string name="reply">Reply</string>
     <string name="copy_code">Copy code</string>
+    <string name="mark_spam">Mark spam</string>
     <string name="show_character_counter">Show a character counter at writing messages</string>
     <string name="loading_messages">Loading messages…</string>
     <string name="no_reply_support">Sender doesn\'t support replies</string>
@@ -134,6 +135,35 @@
     <string name="attachment_sized_exceeds_max_limit">Attachment size exceeds max MMS limit</string>
     <string name="sim_card_not_available">SIM card not available</string>
     <string name="couldnt_download_mms">Couldn\'t download MMS</string>
+    <!-- Spam filter -->
+    <string name="spam">Spam</string>
+    <string name="not_spam">Not spam</string>
+    <string name="spam_folder">Spam</string>
+    <string name="show_spam_folder">Show spam</string>
+    <string name="no_spam">No spam</string>
+    <string name="spam_filter">Spam filter</string>
+    <string name="spam_filter_needs_training">Label some messages and train the spam filter first</string>
+    <string name="label_messages">Label messages</string>
+    <string name="label_progress">Labelled %1$d of %2$d</string>
+    <string name="label_all_done">No more conversations to label</string>
+    <string name="export_for_ai_labelling">Export for AI labelling</string>
+    <string name="import_ai_labels">Import AI labels</string>
+    <string name="train_spam_filter">Train spam filter</string>
+    <string name="spam_reading_messages">Reading messages…</string>
+    <string name="spam_training_in_progress">Training the spam filter…</string>
+    <string name="spam_not_enough_data">The spam filter needs at least %1$d of each kind of example. Spam examples: %2$d (%3$d more needed). Not spam examples: %4$d (%5$d more needed). Label more messages and try again.</string>
+    <string name="spam_training_done">Spam filter trained and turned on.\n\nSpam examples: %1$d\nNot spam examples: %2$d\nThreshold: %3$s</string>
+    <string name="ai_export_nothing">There are no conversations to label</string>
+    <string name="ai_export_failed">Couldn\'t write the export file</string>
+    <string name="ai_export_done">Exported conversations: %1$d. The instructions for the AI assistant have been copied to your clipboard.\n\nGive the exported file and the copied instructions to an AI assistant, save its answer as a .json file, then use \"Import AI labels\".</string>
+    <string name="ai_import_failed">Couldn\'t find any labels in that file</string>
+    <plurals name="ai_import_summary">
+        <item quantity="one">Imported %1$d label (%2$d spam, %3$d not spam), ignored %4$d</item>
+        <item quantity="other">Imported %1$d labels (%2$d spam, %3$d not spam), ignored %4$d</item>
+    </plurals>
+    <string name="ai_import_train_now">Train the spam filter now?</string>
+    <string name="train_now">Train now</string>
+    <string name="ai_labelling_prompt">You are labelling SMS conversations for my personal spam filter. The attached JSON file lists conversations from senders who are not in my contacts and whom I never replied to.\n\nLabel each conversation \"spam\" or \"not_spam\".\n\nspam: scams and phishing; unsolicited marketing and promotions, even from companies I use; political fundraising, petitions and surveys; wrong-number or \"Hello\" openers from strangers; unsolicited job offers; loan, crypto and stock pitches.\n\nnot_spam: one-time codes; account and security alerts; bank and card alerts; delivery and order updates; appointment reminders; messages about things I signed up for or applied to; messages from people I actually know.\n\nReply with only a JSON object mapping every conversation id (as a string) to \"spam\" or \"not_spam\", for example {\"123\": \"spam\", \"456\": \"not_spam\"}. Include every id. If unsure, use \"not_spam\".</string>
     <!-- FAQ -->
     <string name="faq_1_title">Why does the app require access to the internet?</string>
     <string name="faq_1_text">Sadly it is needed for sending MMS attachments. Not being able to send MMS would be a really huge disadvantage compared to other apps, so we decided to go this way.

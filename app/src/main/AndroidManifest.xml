@@ -63,6 +63,20 @@
             android:parentActivityName=".activities.MainActivity" />
 
         <activity
+            android:name=".activities.SpamConversationsActivity"
+            android:configChanges="orientation"
+            android:exported="false"
+            android:label="@string/spam_folder"
+            android:parentActivityName=".activities.MainActivity" />
+
+        <activity
+            android:name=".activities.SpamLabelActivity"
+            android:configChanges="orientation"
+            android:exported="false"
+            android:label="@string/label_messages"
+            android:parentActivityName=".activities.SettingsActivity" />
+
+        <activity
             android:name=".activities.ThreadActivity"
             android:configChanges="orientation"
             android:exported="false"
@@ -229,6 +243,11 @@
 
         <receiver
             android:name=".receivers.CopyOtpReceiver"
+            android:enabled="true"
+            android:exported="false" />
+
+        <receiver
+            android:name=".receivers.MarkSpamReceiver"
             android:enabled="true"
             android:exported="false" />
 

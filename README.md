@@ -16,6 +16,7 @@ app for Android. Built to replace the stock messaging app on my own phone, with 
 |---|---|
 | 2026-08-26 | Rebranded — `applicationId` `org.htsul.smartsms`, launcher label "Smart SMS", so it installs alongside upstream builds |
 | 2026-08-27 | Added a **"Copy code"** notification action that detects one-time passcodes in incoming SMS and copies them to the clipboard |
+| 2026-11-30 | Added an on-device, user-trainable **spam filter**: label conversations in-app or via an AI export/import, train a naive Bayes model, "Mark spam" notification action, and a Spam folder |
 
 Everything else is upstream's work, unmodified.
 
@@ -33,6 +34,37 @@ among the most common texts anyone actually receives.
 Note that Android 12+ already surfaces a similar copy chip through its own adaptive-notification
 suggestions. This implementation is deterministic, works back to API 26, and does not depend on that
 setting being enabled.
+
+## Spam filter
+
+An on-device spam filter that learns from your own labels. Nothing leaves the phone unless you choose
+to export conversations for an AI assistant yourself.
+
+**Labelling.** Settings → *Spam filter* offers two ways to tell the app what is spam:
+
+- *Label messages* walks through conversations one at a time (sender, recent messages, **Spam** /
+  **Not spam** / **Skip**, with undo). Likely spam is shown first.
+- *Export for AI labelling* writes the unlabelled conversations to a JSON file and copies a set of
+  instructions to the clipboard. Give both to an AI assistant, save its answer as a `.json` file, and
+  load it with *Import AI labels*. The parser is lenient about code fences and surrounding text, and
+  unrecognised entries are ignored.
+
+**Training.** *Train spam filter* builds a naive Bayes model from three sources: conversations you
+labelled spam, conversations you labelled not spam, and the opening messages of conversations you
+later replied to. It needs at least 20 examples of each kind. About 20% of conversations are held back
+to calibrate the threshold so that roughly 0.5% of legitimate messages would be flagged. One-time
+codes are left out of training and are never filtered.
+
+**At runtime.** When the filter is on, a new message from a sender who is not a saved contact, in a
+conversation you have never replied to, and that scores above the threshold, moves the conversation to
+the **Spam** folder (main menu) without a notification. Messages from saved contacts, from
+conversations you have replied to, and from conversations you marked *Not spam* are never filtered.
+Spam is stored, not deleted, and the filter applies to SMS only; MMS is not classified.
+
+**Notification action.** Notifications from unknown senders gain a **Mark spam** action (when there is
+no *Copy code* action, since Android shows at most three). It files the conversation under Spam and
+teaches the model. In the Spam folder, **Not spam** moves conversations back to the inbox and teaches the
+model they were legitimate.
 
 ## Building
 

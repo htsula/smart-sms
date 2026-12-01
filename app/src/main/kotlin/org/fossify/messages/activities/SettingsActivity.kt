@@ -1,6 +1,10 @@
 package org.fossify.messages.activities
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts
 import org.fossify.commons.activities.ManageBlockedNumbersActivity
@@ -35,9 +39,11 @@ import org.fossify.commons.models.RadioItem
 import org.fossify.messages.R
 import org.fossify.messages.databinding.ActivitySettingsBinding
 import org.fossify.messages.dialogs.ExportMessagesDialog
+import org.fossify.messages.dialogs.SpamProgressDialog
 import org.fossify.messages.extensions.config
 import org.fossify.messages.extensions.emptyMessagesRecycleBin
 import org.fossify.messages.extensions.messagesDB
+import org.fossify.messages.extensions.spamStatusDB
 import org.fossify.messages.helpers.FILE_SIZE_100_KB
 import org.fossify.messages.helpers.FILE_SIZE_1_MB
 import org.fossify.messages.helpers.FILE_SIZE_200_KB
@@ -50,6 +56,14 @@ import org.fossify.messages.helpers.LOCK_SCREEN_SENDER
 import org.fossify.messages.helpers.LOCK_SCREEN_SENDER_MESSAGE
 import org.fossify.messages.helpers.MessagesImporter
 import org.fossify.messages.helpers.refreshConversations
+import org.fossify.messages.helpers.spam.AiLabels
+import org.fossify.messages.helpers.spam.CandidateThread
+import org.fossify.messages.helpers.spam.SpamClassifier
+import org.fossify.messages.helpers.spam.SpamModelStore
+import org.fossify.messages.helpers.spam.SpamTrainer
+import org.fossify.messages.helpers.spam.TrainingResult
+import org.fossify.messages.helpers.spam.loadSpamSnapshot
+import org.fossify.messages.models.SpamStatus
 import java.util.Locale
 import kotlin.system.exitProcess
 
@@ -80,6 +94,22 @@ class SettingsActivity : SimpleActivity() {
             if (uri != null) {
                 toast(org.fossify.commons.R.string.exporting)
                 exportMessagesDialog?.exportMessages(uri)
+            }
+        }
+
+    private var pendingAiExport: List<CandidateThread> = emptyList()
+
+    private val saveAiExport =
+        registerForActivityResult(ActivityResultContracts.CreateDocument(messagesFileType)) { uri ->
+            if (uri != null) {
+                writeAiExport(uri)
+            }
+        }
+
+    private val openAiLabels =
+        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (uri != null) {
+                importAiLabels(uri)
             }
         }
 
@@ -120,6 +150,7 @@ class SettingsActivity : SimpleActivity() {
         setupUseRecycleBin()
         setupEmptyRecycleBin()
         setupAppPasswordProtection()
+        setupSpamFilter()
         setupMessagesExport()
         setupMessagesImport()
         updateTextColors(binding.settingsNestedScrollview)
@@ -138,11 +169,198 @@ class SettingsActivity : SimpleActivity() {
             binding.settingsArchivedMessagesLabel,
             binding.settingsRecycleBinLabel,
             binding.settingsSecurityLabel,
+            binding.settingsSpamFilterLabel,
             binding.settingsMigratingLabel
         ).forEach {
             it.setTextColor(getProperPrimaryColor())
         }
     }
+
+    private fun setupSpamFilter() = binding.apply {
+        settingsSpamFilter.isChecked = config.spamFilterEnabled
+        settingsSpamFilterHolder.setOnClickListener {
+            if (settingsSpamFilter.isChecked) {
+                settingsSpamFilter.isChecked = false
+                config.spamFilterEnabled = false
+            } else {
+                ensureBackgroundThread {
+                    val hasModel = SpamModelStore.getReadyModel(this@SettingsActivity) != null
+                    runOnUiThread {
+                        if (hasModel) {
+                            settingsSpamFilter.isChecked = true
+                            config.spamFilterEnabled = true
+                        } else {
+                            toast(R.string.spam_filter_needs_training)
+                        }
+                    }
+                }
+            }
+        }
+
+        settingsLabelMessagesHolder.setOnClickListener {
+            startActivity(Intent(this@SettingsActivity, SpamLabelActivity::class.java))
+        }
+        settingsExportAiLabelsHolder.setOnClickListener { prepareAiExport() }
+        settingsImportAiLabelsHolder.setOnClickListener {
+            openAiLabels.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
+        }
+        settingsTrainSpamFilterHolder.setOnClickListener { trainSpamFilter() }
+    }
+
+    private fun prepareAiExport() {
+        val progress = SpamProgressDialog(this, getString(R.string.spam_reading_messages))
+        ensureBackgroundThread {
+            val candidates = try {
+                loadSpamSnapshot().candidates()
+            } catch (_: Exception) {
+                emptyList()
+            }
+            runOnUiThread {
+                progress.dismiss()
+                if (candidates.isEmpty()) {
+                    toast(R.string.ai_export_nothing)
+                } else {
+                    pendingAiExport = candidates
+                    saveAiExport.launch("smart-sms-to-label.json")
+                }
+            }
+        }
+    }
+
+    private fun writeAiExport(uri: Uri) {
+        val candidates = pendingAiExport
+        pendingAiExport = emptyList()
+        ensureBackgroundThread {
+            val written = try {
+                val json = AiLabels.buildExportJson(candidates)
+                contentResolver.openOutputStream(uri)?.use { it.write(json.toByteArray(Charsets.UTF_8)) } != null
+            } catch (_: Exception) {
+                false
+            }
+
+            runOnUiThread {
+                if (!written) {
+                    toast(R.string.ai_export_failed)
+                    return@runOnUiThread
+                }
+
+                val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                val label = getString(R.string.export_for_ai_labelling)
+                clipboard.setPrimaryClip(ClipData.newPlainText(label, getString(R.string.ai_labelling_prompt)))
+                showSpamInfo(getString(R.string.ai_export_done, candidates.size))
+            }
+        }
+    }
+
+    private fun importAiLabels(uri: Uri) {
+        val progress = SpamProgressDialog(this, getString(R.string.spam_reading_messages))
+        ensureBackgroundThread {
+            val summary = try {
+                val raw = contentResolver.openInputStream(uri)?.use { it.readBytes().decodeToString() }.orEmpty()
+                val parsed = AiLabels.parse(raw)
+                if (parsed == null) {
+                    null
+                } else {
+                    val candidateIds = loadSpamSnapshot().candidates().map { it.threadId }.toSet()
+                    val accepted = parsed.labels.filterKeys { it in candidateIds }
+                    val now = System.currentTimeMillis()
+                    spamStatusDB.insertOrUpdateAll(accepted.map { SpamStatus(it.key, it.value, now) })
+                    val spam = accepted.count { it.value }
+                    val ignored = parsed.ignored + parsed.labels.size - accepted.size
+                    ImportSummary(accepted.size, spam, accepted.size - spam, ignored)
+                }
+            } catch (_: Exception) {
+                null
+            }
+
+            runOnUiThread {
+                progress.dismiss()
+                showImportSummary(summary)
+            }
+        }
+    }
+
+    private fun showImportSummary(summary: ImportSummary?) {
+        if (summary == null) {
+            toast(R.string.ai_import_failed)
+            return
+        }
+
+        refreshConversations()
+        val text = with(summary) {
+            resources.getQuantityString(R.plurals.ai_import_summary, imported, imported, spam, notSpam, ignored)
+        }
+        if (summary.imported == 0) {
+            toast(text)
+            return
+        }
+
+        ConfirmationDialog(
+            activity = this,
+            message = text + "\n\n" + getString(R.string.ai_import_train_now),
+            positive = R.string.train_now,
+            negative = org.fossify.commons.R.string.cancel
+        ) {
+            trainSpamFilter()
+        }
+    }
+
+    private fun trainSpamFilter() {
+        val progress = SpamProgressDialog(this, getString(R.string.spam_training_in_progress))
+        ensureBackgroundThread {
+            val result = try {
+                SpamTrainer.train(loadSpamSnapshot().trainingExamples()).also {
+                    if (it is TrainingResult.Success) {
+                        SpamModelStore.replace(this, it.model)
+                        config.spamThreshold = it.threshold
+                        config.spamFilterEnabled = true
+                    }
+                }
+            } catch (_: Exception) {
+                null
+            }
+
+            runOnUiThread {
+                progress.dismiss()
+                showTrainingResult(result)
+            }
+        }
+    }
+
+    private fun showTrainingResult(result: TrainingResult?) {
+        when (result) {
+            is TrainingResult.Success -> {
+                binding.settingsSpamFilter.isChecked = true
+                val threshold = String.format(Locale.getDefault(), "%.2f", result.threshold)
+                showSpamInfo(getString(R.string.spam_training_done, result.spamExamples, result.hamExamples, threshold))
+            }
+
+            is TrainingResult.NotEnoughData -> {
+                val message = getString(
+                    R.string.spam_not_enough_data,
+                    SpamClassifier.MIN_DOCS_PER_CLASS,
+                    result.spamExamples,
+                    result.spamNeeded,
+                    result.hamExamples,
+                    result.hamNeeded
+                )
+                showSpamInfo(message)
+            }
+
+            null -> toast(org.fossify.commons.R.string.unknown_error_occurred)
+        }
+    }
+
+    private fun showSpamInfo(message: String) {
+        ConfirmationDialog(
+            activity = this,
+            message = message,
+            positive = org.fossify.commons.R.string.ok,
+            negative = 0
+        ) { }
+    }
+
+    private class ImportSummary(val imported: Int, val spam: Int, val notSpam: Int, val ignored: Int)
 
     private fun setupMessagesExport() {
         binding.settingsExportMessagesHolder.setOnClickListener {
