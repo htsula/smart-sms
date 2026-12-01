@@ -87,15 +87,9 @@
     <string name="unable_to_save_message">Ur izmir ara ad isekles izen deg taffa n isefka n tiliɣri</string>
     <string name="error_service_is_unavailable">D awezɣi tuzzna n yizen, ameẓlu ulac-it</string>
     <string name="error_radio_turned_off">D awezɣi tuzzna n yizen, ṛṛadyu yensa</string>
-    <string name="carrier_send_error">D awezɣi tuzzna n yizen, tuccḍa n umahal</string>
-    <string name="unknown_error_occurred_sending_message">D awezɣi tuzzna n yizen, tangalt n tuccḍa: %d</string>
     <string name="invalid_short_code">Ur izmir ara ad yerr i tengalt wezzilen am ta</string>
     <string name="attachment_sized_exceeds_max_limit">Tiddi n ufaylu yeddan tɛedda talast tafellayt MMS</string>
-    <string name="sim_card_not_available">Ulac takarḍa SIM</string>
     <string name="couldnt_download_mms">Ur izmir ara ad isidar MMS</string>
-    <string name="faq_1_title">Iwacu asnas yesra ad yekcem ɣer internet ?</string>
-    <string name="faq_3_title">Asnas yessefrak iznan yettusɣiwsen?</string>
-    <string name="faq_3_text">Ih, iznan n usɣiwes zemren ad ttwaznen deg yimal s usiti ɣef teqfalt Azen sakin ad tferneḍ azemz akked wakud.</string>
     <string name="schedule_send_warning">Eǧǧ tilifun yermed u tḥeqq d akken ulac d acu ara yenɣen asnas deg ugilal.</string>
     <string name="keep_conversations_archived">Eǧǧ idiwenniyen deg uɣbaṛ</string>
     <string name="restore_all_messages">Err-d akk iznan</string>
@@ -115,5 +109,4 @@
     </plurals>
     <string name="keyword">Awal yufraren</string>
     <string name="empty_archive_confirmation">D tidet tebɣiḍ ad yili d ilem uɣbaṛ ? Akk idiwenniyen n uɣbar ara ruḥen s wudem imezgi.</string>
-    <string name="faq_2_title">Ixef nniḍen ur d-ettaṭṭaf ara MMS, yella kra i zemreɣ ad t-xedmeɣ?</string>
 </resources>
