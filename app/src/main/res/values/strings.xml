@@ -155,8 +155,12 @@
     <string name="spam_training_done">Spam filter trained and turned on.\n\nSpam examples: %1$d\nNot spam examples: %2$d\nThreshold: %3$s</string>
     <string name="ai_export_nothing">There are no conversations to label</string>
     <string name="ai_export_failed">Couldn\'t write the export file</string>
-    <string name="ai_export_done">Exported conversations: %1$d. The instructions for the AI assistant have been copied to your clipboard.\n\nGive the exported file and the copied instructions to an AI assistant, save its answer as a .json file, then use \"Import AI labels\".</string>
-    <string name="ai_import_failed">Couldn\'t find any labels in that file</string>
+    <string name="ai_export_done">Exported conversations: %1$d. The instructions for the AI assistant have been copied to your clipboard.\n\nGive the exported file and the copied instructions to an AI assistant, then tap \"Import AI labels\" and paste its whole answer (or save it as a .json file and choose that).</string>
+    <string name="ai_import_failed">Couldn\'t find any labels in the AI\'s answer</string>
+    <string name="ai_import_paste_hint">Paste the AI\'s whole answer here</string>
+    <string name="ai_import_paste_empty">Paste the AI\'s answer first, or choose a file</string>
+    <string name="ai_import_choose_file">Choose file</string>
+    <string name="import_action">Import</string>
     <plurals name="ai_import_summary">
         <item quantity="one">Imported %1$d label (%2$d spam, %3$d not spam), ignored %4$d</item>
         <item quantity="other">Imported %1$d labels (%2$d spam, %3$d not spam), ignored %4$d</item>

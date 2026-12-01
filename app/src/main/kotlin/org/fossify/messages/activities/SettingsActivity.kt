@@ -39,6 +39,7 @@ import org.fossify.commons.models.RadioItem
 import org.fossify.messages.R
 import org.fossify.messages.databinding.ActivitySettingsBinding
 import org.fossify.messages.dialogs.ExportMessagesDialog
+import org.fossify.messages.dialogs.ImportAiLabelsDialog
 import org.fossify.messages.dialogs.SpamProgressDialog
 import org.fossify.messages.extensions.config
 import org.fossify.messages.extensions.emptyMessagesRecycleBin
@@ -109,7 +110,9 @@ class SettingsActivity : SimpleActivity() {
     private val openAiLabels =
         registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
             if (uri != null) {
-                importAiLabels(uri)
+                importAiLabels {
+                    contentResolver.openInputStream(uri)?.use { it.readBytes().decodeToString() }.orEmpty()
+                }
             }
         }
 
@@ -202,7 +205,13 @@ class SettingsActivity : SimpleActivity() {
         }
         settingsExportAiLabelsHolder.setOnClickListener { prepareAiExport() }
         settingsImportAiLabelsHolder.setOnClickListener {
-            openAiLabels.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
+            ImportAiLabelsDialog(
+                activity = this@SettingsActivity,
+                onChooseFile = {
+                    openAiLabels.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
+                },
+                onPasted = { text -> importAiLabels { text } }
+            )
         }
         settingsTrainSpamFilterHolder.setOnClickListener { trainSpamFilter() }
     }
@@ -252,11 +261,12 @@ class SettingsActivity : SimpleActivity() {
         }
     }
 
-    private fun importAiLabels(uri: Uri) {
+    /** [readRaw] runs on a background thread and returns the AI's answer, from a file or pasted text. */
+    private fun importAiLabels(readRaw: () -> String) {
         val progress = SpamProgressDialog(this, getString(R.string.spam_reading_messages))
         ensureBackgroundThread {
             val summary = try {
-                val raw = contentResolver.openInputStream(uri)?.use { it.readBytes().decodeToString() }.orEmpty()
+                val raw = readRaw()
                 val parsed = AiLabels.parse(raw)
                 if (parsed == null) {
                     null
