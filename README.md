@@ -7,8 +7,9 @@ app for Android. Built to replace the stock messaging app on my own phone, with 
 > supported by the Fossify project. Do not report issues with this fork to them.
 >
 > Forked from upstream commit [`25971576`](https://github.com/FossifyOrg/Messages/commit/25971576)
-> (v1.9.1) on **26 August 2026**. All credit for the app itself belongs to the Fossify project and,
-> before it, Simple Mobile Tools.
+> (v1.9.1) on **26 August 2026**, and last synced with upstream commit
+> [`333d316f`](https://github.com/FossifyOrg/Messages/commit/333d316f) (v1.10.3) on **1 December 2026**.
+> All credit for the app itself belongs to the Fossify project and, before it, Simple Mobile Tools.
 
 ## Changes from upstream
 
