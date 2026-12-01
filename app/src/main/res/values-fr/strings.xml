@@ -107,12 +107,6 @@
     <string name="attachment_sized_exceeds_max_limit">La taille de la pièce jointe dépasse la limite maximale d\'un MMS</string>
     <string name="sim_card_not_available">Carte SIM indisponible</string>
     <string name="couldnt_download_mms">Impossible de télécharger le MMS</string>
-    <string name="faq_1_title">Pourquoi l\'application nécessite-t-elle un accès à Internet \?</string>
-    <string name="faq_1_text">Malheureusement, il est nécessaire pour envoyer des pièces jointes MMS. Ne pas pouvoir envoyer de MMS serait un énorme inconvénient par rapport à d\'autres applications. Nous avons donc décidé de suivre cette voie. Cependant, comme d’habitude, il n’y a aucune publicité, suivi ou analyse. Internet est utilisé uniquement pour l’envoi de MMS.</string>
-    <string name="faq_2_title">Le destinataire ne reçoit pas mes MMS. Il y a-t-il quelque chose que je peux faire ?</string>
-    <string name="faq_2_text">La taille des MMS est limitée par les opérateurs. Vous pouvez essayer de fixer une limite plus petite dans les paramètres de l\'application.</string>
-    <string name="faq_3_title">L\'application prend-elle en charge les messages planifiés \?</string>
-    <string name="faq_3_text">Oui, vous pouvez planifier l\'envoi de messages dans le futur en appuyant longuement sur le bouton Envoyer et en choisissant la date et l\'heure souhaitées.</string>
     <string name="archive">Archive</string>
     <string name="messages">Messages</string>
     <string name="enable_custom_notifications">Activer les notifications personnalisées</string>
@@ -123,8 +117,6 @@
     <string name="import_blocked_keywords">Importer des mots clés bloqués</string>
     <string name="keywords">Mots-clés</string>
     <string name="keep_conversations_archived">Garder les conversations archivées</string>
-    <string name="faq_4_text">Vous devez sélectionner \"Envoyer les messages groupés en MMS\" dans les paramètres de l\'application. Cela garantie que les messages groupés soient envoyés comme MMS, ce qui permet à tous les participants de voir les réponses des autres.</string>
-    <string name="faq_4_title">Pourquoi mes réponses à des messages dans un groupe apparaissent comme messages individuels pour les destinataires ?</string>
     <string name="send_group_message">Format des messages de groupe</string>
     <string name="group_message_send_description">Les groupes MMS regroupent les réponses dans une seule conversation, mais des frais d\'opérateur peuvent s\'appliquer. L\'envoi séparé envoie un message à chaque destinataire. Vous pouvez modifier ce paramètre ultérieurement dans les paramètres de l\'application.</string>
     <string name="group_mms">Groupe MMS</string>

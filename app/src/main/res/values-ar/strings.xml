@@ -117,12 +117,6 @@
     <string name="attachment_sized_exceeds_max_limit">يتجاوز حجم المرفق الحد الأقصى لرسائل الوسائط المتعددة</string>
     <string name="sim_card_not_available">بطاقة SIM غير متوفرة</string>
     <string name="couldnt_download_mms">لا يمكن تحميل MMS</string>
-    <string name="faq_1_title">لماذا يتطلب التطبيق الوصول إلى الإنترنت؟</string>
-    <string name="faq_1_text">للأسف هناك حاجة لإرسال مرفقات رسائل الوسائط . عدم القدرة على إرسال رسائل الوسائط هذا سيكون عيبا كبيرا حقا بالمقارنة مع التطبيقات الأخرى ، لذلك قررنا الذهاب من هذا الطريق. ومع ذلك ، كما هو الحال عادة ، لا توجد إعلانات أو تتبع أو تحليلات للنشاط على الإطلاق ، يتم استخدام صلاحية الإنترنت فقط لإرسال رسائل الوسائط المتعددة.</string>
-    <string name="faq_2_title">الطرف الآخر لا يستقبل رسائل الوسائط المتعددة الخاصة بي ، فهل هناك أي شيء يمكنني القيام به حيال ذلك؟</string>
-    <string name="faq_2_text">حجم MMS محدود بواسطة شركات الاتصالات ، يمكنك محاولة تعيين حد أصغر في إعدادات التطبيق.</string>
-    <string name="faq_3_title">هل يدعم التطبيق الرسائل المجدولة؟</string>
-    <string name="faq_3_text">نعم ، يمكنك جدولة الرسائل ليتم إرسالها في المستقبل عن طريق الضغط مع الاستمرار على الزر \"إرسال\" واختيار التاريخ والوقت المطلوبين.</string>
     <string name="app_launcher_name">رسائل</string>
     <string name="message_details">تفاصيل الرسالة</string>
     <string name="keep_conversations_archived">أبقِ المحادثات مؤرشفة</string>
@@ -132,8 +126,6 @@
     <string name="keywords">الكلمات المفتاحية</string>
     <string name="export_blocked_keywords">صدِّر الكلمات الرئيسية المحظورة</string>
     <string name="import_blocked_keywords">استورد الكلمات الرئيسية المحظورة</string>
-    <string name="faq_4_title">لماذا ردودي على الرسائل الجماعية تظهر للمستلمين كأنها رسائل فردية؟</string>
-    <string name="faq_4_text">يجب عليك تفعيل خيار \"إرسال رسائل المجموعة كرسائل MMS\" في إعدادات التطبيق. سيضمن ذلك إرسال رسائل المجموعة بتنسيق MMS الصحيح، مما يتيح لجميع المشاركين رؤية ردود بعضهم البعض.</string>
     <string name="send_group_message">تنسيق الرسائل الجماعية</string>
     <string name="group_message_send_description">تجمع رسائل الوسائط المتعدّدة الجماعية (MMS) الردود في محادثة واحدة، ولكن قد تُفرض رسوم من قبل شركة الاتصالات. أما الإرسال بشكل منفصل فيؤدي إلى إرسال رسالة واحدة لكل شخص. يمكنك تغيير هذا الإعداد لاحقًا من خلال إعدادات التطبيق.</string>
     <string name="group_mms">رسائل الوسائط المتعدّدة الجماعية (MMS)</string>

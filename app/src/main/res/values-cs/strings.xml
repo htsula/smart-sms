@@ -107,12 +107,6 @@
     <string name="invalid_short_code_desc">Lze odpovídat pouze na krátké kódy s čísly, jako „503501“, ale ne na kódy obsahující čísla a písmena, jako „AB-CD0“.</string>
     <string name="attachment_sized_exceeds_max_limit">Velikost přílohy přesahuje maximální limit MMS</string>
     <string name="sim_card_not_available">SIM karta není dostupná</string>
-    <string name="faq_1_title">Proč aplikace vyžaduje přístup k internetu\?</string>
-    <string name="faq_1_text">Je smutné, že je to nutné pro odesílání příloh MMS. Nemít schopnost posílat MMS by byla opravdu obrovská nevýhoda ve srovnání s jinými aplikacemi, proto jsme se rozhodli jít touto cestou. Jako obvykle však neexistují žádné reklamy, sledování ani analytika. Internet se používá pouze k odesílání MMS.</string>
-    <string name="faq_2_title">Druhá strana nepřijímá mé MMS. Je něco, co s tím mohu udělat\?</string>
-    <string name="faq_2_text">Velikost MMS je omezena operátory. Můžete zkusit nastavit menší limit v nastavení aplikace.</string>
-    <string name="faq_3_title">Podporuje aplikace naplánované zprávy\?</string>
-    <string name="faq_3_text">Ano, odeslání zpráv můžete naplánovat na budoucí čas dlouhým stisknutím tlačítka Odeslat a výběrem požadovaného data a času.</string>
     <string name="export_sms">Exportovat SMS</string>
     <string name="couldnt_download_mms">Nepodařilo se stáhnout MMS</string>
     <string name="update_message">Aktualizovat zprávu</string>
@@ -123,8 +117,6 @@
     <string name="export_blocked_keywords">Exportovat zablokovaná klíčová slova</string>
     <string name="import_blocked_keywords">Importovat zablokovaná klíčová slova</string>
     <string name="keep_conversations_archived">Ponechat konverzace archivované</string>
-    <string name="faq_4_title">Proč se odpovědi na skupinové zprávy příjemcům zobrazují jako jednotlivé textové zprávy?</string>
-    <string name="faq_4_text">V nastavení aplikace musíte povolit možnost „Odesílat skupinové zprávy jako MMS“. Tím zajistíte, že skupinové zprávy budou odesílány jako skutečné MMS, takže všichni účastníci uvidí odpovědi ostatních.</string>
     <string name="send_group_message">Formát skupinových zpráv</string>
     <string name="group_message_send_description">Skupinové MMS udržují odpovědi v jedné konverzaci, mohou se na ně ale vztahovat poplatky od operátora. Oddělené odesílání odešle jednu zprávu každé osobě. Tuto možnost můžete změnit později v nastavení aplikace.</string>
     <string name="group_mms">Skupinové MMS</string>

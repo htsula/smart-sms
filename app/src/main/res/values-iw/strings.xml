@@ -61,10 +61,6 @@
     <string name="import_sms">ייבוא SMS</string>
     <string name="import_mms">ייבוא MMS</string>
     <string name="no_option_selected">עליך לבחור לפחות פריט אחד</string>
-    <string name="faq_1_title">מדוע האפליקציה דורשת גישה לאינטרנט\?</string>
-    <string name="faq_1_text">למרבה הצער, זה נחוץ לשליחת קבצי MMS מצורפים. אי היכולת לשלוח MMS תהיה חיסרון עצום בהשוואה לאפליקציות אחרות, אז החלטנו ללכת בדרך זו. עם זאת, כמו בדרך כלל, אין מודעות, מעקב או ניתוח כלשהם, האינטרנט משמש רק לשליחת MMS.</string>
-    <string name="faq_2_title">הודעות ה־MMS לא מתקבלות אצל הצד השני, האם יש משהו שאפשר לעשות לגבי זה?</string>
-    <string name="faq_2_text">גודל ה-MMS מוגבל על ידי הספקים, אתה יכול לנסות להגדיר מגבלה קטנה יותר בהגדרות האפליקציה.</string>
     <string name="app_launcher_name">הודעות</string>
     <string name="members">חברים</string>
     <string name="conversation_name">שם שיחה</string>
@@ -77,7 +73,6 @@
     <string name="cancel_schedule_send">ביטול שליחה מתוכנן</string>
     <string name="must_pick_time_in_the_future">יש לבחור נקודת זמן בעתיד</string>
     <string name="update_message">עדכון הודעה</string>
-    <string name="faq_3_text">כן, אפשר לתזמן שליחת הודעות עתידית בעזרת לחיצה ארוכה על כפתור השליחה ובחירת התאריך והשעה הרצויים.</string>
     <string name="duplicate_item_warning">הפריט הכפול לא נכלל</string>
     <string name="archive_emptied_successfully">הארכיון רוקן בהצלחה</string>
     <string name="archive_confirmation">האם אתה בטוח שברצונך להעביר שיחה %s לארכיון?</string>
@@ -85,7 +80,6 @@
     <string name="error_service_is_unavailable">לא ניתן לשלוח הודעה, השירות לא זמין</string>
     <string name="sim_card_not_available">כרטיס SIM אינו זמין</string>
     <string name="invalid_short_code">לא יכול להגיב לקודים קצרים כמו זה</string>
-    <string name="faq_3_title">האם היישום תומך בהודעות מתוזמנות?</string>
     <string name="send_now">שליחה כעת</string>
     <string name="message_details">פרטי הודעה</string>
     <string name="message_details_sender">שולח</string>
@@ -124,7 +118,5 @@
     <string name="restore_whole_conversation_confirmation">האם אתה בטוח שברצונך לשחזר את כל ההודעות של השיחה הזו?</string>
     <string name="invalid_short_code_desc">אתה יכול להשיב רק לקודים קצרים עם מספרים כמו \"503501\" אך לא לקודים המכילים אותיות ומספרים כמו \"AB-CD0\".</string>
     <string name="keep_conversations_archived">שמירת השיחות בארכיון</string>
-    <string name="faq_4_title">מדוע תשובות להודעות הקבוצתיות שלי מופיעות כהודעות טקסט אישיות לנמענים?</string>
-    <string name="faq_4_text">עליך להפעיל את האפשרות \"שליחת הודעות קבוצתיות כ-MMS\" בהגדרות האפליקציה. פעולה זו תבטיח שהודעות הקבוצה יישלחו כ-MMS תקינות, כך שכל המשתתפים יוכלו לראות את תשובותיהם של אחרים.</string>
     <string name="separate_messages">שלח בנפרד</string>
 </resources>

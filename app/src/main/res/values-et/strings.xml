@@ -106,12 +106,6 @@
     <string name="attachment_sized_exceeds_max_limit">Manuse suurus ületab MMS-sõnumite mahu ülempiiri</string>
     <string name="sim_card_not_available">SIM-kaart pole saadaval</string>
     <string name="couldnt_download_mms">MMS\'i allalaadimine ei õnnestu</string>
-    <string name="faq_1_title">Miks on selle rakenduse jaoks vajalik ligipääs internetile\?</string>
-    <string name="faq_1_text">Kahjuks saadetakse MMS-sõnumite manused üle interneti. Kuna muudel sarnastel rakendustel on MMS-sõnumite saatmise võimalus, siis me ei saanud sellest funktsionaalsusest ka loobuda. Aga nagu kõikide meie rakenduste puhul standardiks on, siis me ei näita reklaame ega kasuta kasutajate jälgmist ega ka analüütikat ning internetiühendus on kasutusel vaid MMS-sõnumite saatmisel.</string>
-    <string name="faq_2_title">Teine osapool ei saa minu saadetud MMS-sõnumeid kätte. Kas ma saan seda olukorda kuidagi mõjutada\?</string>
-    <string name="faq_2_text">Erinevatel mobiilsideteenuse pakkujatel on erinevad MMS-sõnumite mahupiirid. Proovi rakendusest määrata väiksema sõnumi suuruse piirangu.</string>
-    <string name="faq_3_title">Kas see rakendus võimaldab ajastatud sõnumite saatmist\?</string>
-    <string name="faq_3_text">Jah, sa saad saata sõnumeid tulevikus - selleks kasuta pikka vajutust nupul „Saada“ ning vali soovitud kuupäev ja kellaaeg.</string>
     <string name="enable_custom_notifications">Luba kohandatud teavitused</string>
     <string name="update_message">Uuenda sõnumit</string>
     <string name="message_details">Sõnumi teave</string>
@@ -120,8 +114,6 @@
     <string name="import_blocked_keywords">Impordi blokeeritud märksõnad</string>
     <string name="export_blocked_keywords">Ekspordi blokeeritud märksõnad</string>
     <string name="keep_conversations_archived">Hoia vestlused arhiveerituna</string>
-    <string name="faq_4_title">Miks minu grupivestluste vastused on saajatel nähtavad üksikute tekstidena?</string>
-    <string name="faq_4_text">Sa pead rakenduse seadistustest valima „Saada grupisõnumid MMS-idena“. See tagab korrektse MMS-vormingu kasutamise ja siis kõik osalejad näevad üksteise vastuseid.</string>
     <string name="send_group_message">Rühmasõnumite vorming</string>
     <string name="group_mms">MMS-rühmasõnumid</string>
     <string name="group_message_send_description">MMS-rühmasõnumid säilitavad vastused ühes jutulõngas, aga sellega võivad kaasneda võrguteenuste tasud. Eraldi saates saadetakse üks sõnum igale adressaadile eraldi. Sa saad seda hiljem seadistustest muuta.</string>

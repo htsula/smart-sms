@@ -168,16 +168,6 @@
     <string name="ai_import_train_now">Train the spam filter now?</string>
     <string name="train_now">Train now</string>
     <string name="ai_labelling_prompt">You are labelling SMS conversations for my personal spam filter. The attached JSON file lists conversations from senders who are not in my contacts and whom I never replied to.\n\nLabel each conversation \"spam\" or \"not_spam\".\n\nspam: scams and phishing; unsolicited marketing and promotions, even from companies I use; political fundraising, petitions and surveys; wrong-number or \"Hello\" openers from strangers; unsolicited job offers; loan, crypto and stock pitches.\n\nnot_spam: one-time codes; account and security alerts; bank and card alerts; delivery and order updates; appointment reminders; messages about things I signed up for or applied to; messages from people I actually know.\n\nReply with only a JSON object mapping every conversation id (as a string) to \"spam\" or \"not_spam\", for example {\"123\": \"spam\", \"456\": \"not_spam\"}. Include every id. If unsure, use \"not_spam\".</string>
-    <!-- FAQ -->
-    <string name="faq_1_title">Why does the app require access to the internet?</string>
-    <string name="faq_1_text">Sadly it is needed for sending MMS attachments. Not being able to send MMS would be a really huge disadvantage compared to other apps, so we decided to go this way.
-    However, as usually, there are no ads, tracking or analytics whatsoever, the internet is used only for sending MMS.</string>
-    <string name="faq_2_title">The other end is not receiving my MMS, is there anything I can do about it?</string>
-    <string name="faq_2_text">MMS size is limited by carriers, you can try setting a smaller limit in the app settings.</string>
-    <string name="faq_3_title">Does the app support scheduled messages?</string>
-    <string name="faq_3_text">Yes, you can schedule messages to be sent in the future by long pressing the Send button and picking the desired date and time.</string>
-    <string name="faq_4_title">Why do my group message replies appear as individual texts to recipients?</string>
-    <string name="faq_4_text">You need to enable \"Send group messages as MMS\" in the app settings. This will ensure that group messages are sent as proper MMS, allowing all participants to see each other\'s replies.</string>
     <!--
         Haven't found some strings? There's more at
         https://github.com/FossifyOrg/Commons/tree/master/commons/src/main/res

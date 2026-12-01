@@ -30,8 +30,6 @@
     <string name="attachment_sized_exceeds_max_limit">O anexo excede o tamanho máximo permitido para MMS</string>
     <string name="sim_card_not_available">Cartão SIM não encontrado</string>
     <string name="couldnt_download_mms">Não foi possível descarregar a MMS</string>
-    <string name="faq_1_title">Porque é que a aplicação requer acesso à Internet?</string>
-    <string name="faq_3_title">Posso agendar mensagens com esta aplicação?</string>
     <string name="update_message">Atualizar mensagem</string>
     <string name="export_sms">Exportar SMS</string>
     <string name="send_on_enter">Enviar mensagem ao premir Enter</string>
@@ -96,8 +94,6 @@
     <string name="sender_only">Apenas remetente</string>
     <string name="enable_delivery_reports">Ativar relatórios de entrega</string>
     <string name="carrier_send_error">Erro da operadora. Não pode enviar a mensagem</string>
-    <string name="faq_1_text">Infelizmente, é a única forma de poder enviar anexos MMS. Não ter a capacidade de enviar MMS representaria uma enorme desvantagem comparativamente a outras aplicações e foi por isso que tomámos esta decisão. Mas, como habitualmente, a aplicação não tem anúncios, não rastreia os utilizadores nem recolhe dados pessoais. Esta permissão apenas é necessária para enviar MMS.</string>
-    <string name="faq_2_title">O destinatário não recebe as minhas MMS, o que posso fazer?</string>
     <string name="keyword">Palavra-chave</string>
     <string name="blocked_keywords">Palavras-chave bloqueadas</string>
     <string name="manage_blocked_keywords">Gerir palavras-chave bloqueadas</string>
@@ -107,8 +103,6 @@
     <string name="unable_to_save_message">Não foi possível guardar a mensagem na base de dados do telefone</string>
     <string name="error_radio_turned_off">Rádio desligado. Não pode enviar a mensagem</string>
     <string name="invalid_short_code">Não é possível responder a códigos deste tipo</string>
-    <string name="faq_2_text">O tamanho das MMS é limitado pelas operadoras. Tente definir um limite inferior nas definições da aplicação.</string>
-    <string name="faq_3_text">Sim, pode agendar mensagens e escolher a data e hora de envio com um toque longo no botão Enviar.</string>
     <string name="invalid_short_code_desc">Apenas é possível responder a códigos curtos com números como, por exemplo, e não a códigos que combinem letras e números com, por exemplo, \"AB-CD0\".</string>
     <string name="must_pick_time_in_the_future">Tem que escolher um momento futuro</string>
     <string name="mms_file_size_limit">Redimensionar imagens MMS enviadas</string>
@@ -123,6 +117,4 @@
     <string name="keywords">Palavras-chave</string>
     <string name="import_blocked_keywords">Importar palavras-chave bloqueadas</string>
     <string name="keep_conversations_archived">Manter conversas arquivadas</string>
-    <string name="faq_4_title">Por que as minhas respostas a mensagens em grupo aparecem como mensagens individuais para os destinatários?</string>
-    <string name="faq_4_text">Tem de ativar a opção “Enviar mensagens em grupo como MMS” nas configurações da aplicação. Isso garantirá que as mensagens em grupo sejam enviadas como MMS adequadas, permitindo que todos os participantes vejam as respostas uns dos outros.</string>
 </resources>

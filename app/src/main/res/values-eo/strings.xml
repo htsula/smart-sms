@@ -25,7 +25,6 @@
     <string name="error_service_is_unavailable">Ne povis sendi mesaĝon (servo ne disponeblas)</string>
     <string name="unable_to_save_message">Ne eblas konservi mesaĝon al la telefona datumbazo</string>
     <string name="attachment_sized_exceeds_max_limit">Grandeco de la kunsendaĵo superas la limigon de MMS</string>
-    <string name="faq_3_text">Jes, vi povas plani mesaĝojn por esti senditaj estontece per longe premi la butonon de Sendi kaj elekti la deziratajn daton kaj horon.</string>
     <string name="message_not_sent_short">Mesaĝo ne sendita</string>
     <string name="message_not_sent_touch_retry">Ne sendita. Frapetu por reprovi.</string>
     <string name="add_person">Aldoni homon</string>
@@ -91,9 +90,6 @@
     <string name="couldnt_download_mms">Ne povis elŝuti MMS</string>
     <string name="export_blocked_keywords">Eksporti blokitajn ŝlosilvortojn</string>
     <string name="import_blocked_keywords">Importi blokitajn ŝlosilvortojn</string>
-    <string name="faq_2_title">La ricevonto ne ricevas miajn MMS. Ĉu mi povus ion ajn fari pri tio?</string>
-    <string name="faq_2_text">La grandeco de MMS estis limigita pro operatoroj. Vi povas provi difini pli malgrandan limigon en la aplikaĵaj agordoj.</string>
-    <string name="faq_3_title">Ĉu la aplikaĵo subtenas planitajn mesaĝojn?</string>
     <string name="carrier_send_error">Ne povis sendi mesaĝon (eraro de operatoro)</string>
     <string name="conversation_details">Konversaciaj detaloj</string>
     <string name="channel_received_sms">Ricevis SMS-mesaĝon</string>
@@ -105,7 +101,6 @@
         <item quantity="one">kaj %d alia</item>
         <item quantity="other">kaj %d aliaj</item>
     </plurals>
-    <string name="faq_1_title">Kial la aplikaĵo bezonas retkonekton?</string>
     <string name="no_reply_support">La sendinto ne subtenas respondojn</string>
     <string name="export_mms">Eksporti MMS-mesaĝojn</string>
     <string name="manage_blocked_keywords">Administri blokitajn ŝlosilvortojn</string>
@@ -117,11 +112,8 @@
     <string name="enable_custom_notifications">Ŝalti laŭmendajn sciigojn</string>
     <string name="empty_archive_confirmation">Ĉu vi certas, ke vi volas malplenigi la arkivon? Ĉiuj enarkivitaj konversacioj estos perditaj.</string>
     <string name="keyword">Ŝlosilvorto</string>
-    <string name="faq_1_text">Bedaŭrinde, necesas por sendi MMS-ajn kunsendaĵojn. Ne povis sendi MMS estus grandega malavantaĝon komparita kun aliaj aplikaĵojn, do ni decidi preni tiun ĉi vojon. Tamen, kiel kutime, estas neniom da reklamoj, spurado nek analizoj. La interreto nur estas uzata por la sendado de MMS.</string>
     <string name="unknown_error_occurred_sending_message">Ne povis sendi mesaĝon (erarkodo: %d)</string>
     <string name="keep_conversations_archived">Gardi arkivigitajn konversaciojn</string>
-    <string name="faq_4_title">Kial miaj respondoj al mesaĝoj en grupoj aperas kiel unuopaj mesaĝoj por la ricevantoj?</string>
-    <string name="faq_4_text">Vi devas ŝalti «sendi grupajn mesaĝojn kiel MMS» en la aplikaĵaj agordoj. Tio certigos, ke grupaj mesaĝoj estos ĝuste senditaj kiel MMS kaj permesos, ke ĉiuj partoprenantoj vidu la respondojn de la aliaj.</string>
     <string name="send_group_message">Formo de grupaj mesaĝoj</string>
     <string name="group_message_send_description">Grupa MMS metas ĉiujn respondojn en unu konversacio, sed operatoraj honorarioj eble aplikiĝos. Aparta sendado sendas unu mesaĝon al ĉiu ricevanto. Tio ĉi ŝanĝeblos poste per la aplikaĵaj agordoj.</string>
     <string name="group_mms">Grupa MMS</string>

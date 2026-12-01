@@ -105,18 +105,10 @@
     <string name="attachment_sized_exceeds_max_limit">附件大小超過最大 MMS 限制</string>
     <string name="sim_card_not_available">SIM 卡無法使用</string>
     <string name="couldnt_download_mms">無法下載 MMS</string>
-    <string name="faq_1_title">為什麼這個程式需要存取網路？</string>
-    <string name="faq_1_text">傳送 MMS 附件需要這個功能。相較於其他應用程式，不能傳送 MMS 將是一大劣勢，所以我們才會選擇這樣做。不過我們依然不會有任何形式的廣告、追蹤或分析，網路連線僅用於傳送 MMS 。</string>
-    <string name="faq_2_title">對方沒有收到我的 MMS，我能做些什麼嗎？</string>
-    <string name="faq_2_text">MMS 的大小受到電信業者的限制，您可以嘗試在應用程式設定中設定較小的限制。</string>
-    <string name="faq_3_title">應用程式是否支援排程訊息？</string>
-    <string name="faq_3_text">是的，您可以長按「送出」按鈕並選擇所需的日期和時間，以排程將訊息送出。</string>
     <string name="enable_custom_notifications">啟用自訂通知</string>
     <string name="app_launcher_name">訊息</string>
     <string name="keywords">關鍵字</string>
     <string name="export_blocked_keywords">匯出被封鎖的關鍵字</string>
     <string name="import_blocked_keywords">匯入被封鎖的關鍵字</string>
     <string name="keep_conversations_archived">保留對話封存</string>
-    <string name="faq_4_title">為何我的群組訊息回覆會顯示為收件者的個別簡訊？</string>
-    <string name="faq_4_text">您需要在應用程式設定中啟用「將群組訊息以多媒體簡訊形式傳送」功能。此設定可確保群組訊息以正確的多媒體簡訊格式傳送，讓所有參與者都能看見彼此的回覆內容。</string>
 </resources>

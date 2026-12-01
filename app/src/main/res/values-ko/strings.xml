@@ -31,11 +31,6 @@
     <string name="sim_card_not_available">SIM 카드를 사용할 수 없습니다</string>
     <string name="couldnt_download_mms">MMS를 다운로드할 수 없습니다</string>
     <string name="attachment_sized_exceeds_max_limit">첨부 파일의 크기가 MMS 제한을 초과합니다</string>
-    <string name="faq_1_title">왜 인터넷 접근 권한이 필요한가요?</string>
-    <string name="faq_3_title">예약 메시지를 지원하나요?</string>
-    <string name="faq_3_text">네, 전송 버튼을 길게 눌러서 원하는 날짜와 시간에 메시지를 전송하도록 예약할 수 있습니다.</string>
-    <string name="faq_2_title">받는 사람이 제 MMS를 못 받았다고 합니다. 제가 무엇을 해야 하나요?</string>
-    <string name="faq_2_text">MMS 크기는 이동 통신사에 의해 제한됩니다. 앱 설정에서 저 작은 크기로 설정해보세요.</string>
     <string name="new_message">새 메시지</string>
     <string name="enable_custom_notifications">사용자 지정 알림 사용</string>
     <string name="empty_archive">보관한 대화 모두 삭제</string>
@@ -52,7 +47,6 @@
     <string name="unable_to_save_message">메시지를 Telephony 저장소에 저장할 수 없습니다</string>
     <string name="error_service_is_unavailable">통신 서비스를 사용할 수 없어 메시지가 전송되지 않았습니다</string>
     <string name="invalid_short_code_desc">\"AB-CD0\"과 같은 단어를 포함한 단축 코드가 아닌 \"503501\"과 같은 숫자 단축 코드에만 답장할 수 있습니다.</string>
-    <string name="faq_1_text">안타깝게도 MMS 첨부 파일을 전송하려면 인터넷 접근이 필요합니다. MMS를 전송하지 못한다면 다른 앱과 비교하여 큰 단점이 될 것입니다. 하지만 저희의 다른 앱과 마찬가지로 광고나 추적, 분석따위는 포함되어 있지 않고, 인터넷은 MMS 전송을 위해서만 사용됩니다.</string>
     <string name="message_not_sent_short">메시지 전송 안 됨</string>
     <string name="no_conversations_found">저장된 대화가 없습니다</string>
     <string name="reply">답장</string>

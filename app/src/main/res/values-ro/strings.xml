@@ -60,10 +60,6 @@
     <string name="import_sms">Importă mesajele SMS</string>
     <string name="import_mms">Importă mesajele MMS</string>
     <string name="no_option_selected">Trebuie să selectezi cel puțin un element</string>
-    <string name="faq_1_title">De ce necesită aplicația acces la internet\?</string>
-    <string name="faq_1_text">Din păcate este nevoie pentru a primite anexe MMS. Ideea de a nu putea trimite MMS-uri ar prezenta un dezavantaj foarte mare în comparație cu alte aplicații, așa că am decis să mergem pe această cale. Totuși, ca de obicei, nu este prezentă niciun fel de reclamă, urmărire sau analiză, internetul este folosit doar pentru a trimite MMS-uri.</string>
-    <string name="faq_2_title">Celălalt capăt nu-mi primește MMS-ul, pot face ceva în acest sens\?</string>
-    <string name="faq_2_text">Dimensiunea MMS este limitată de operatorii de telefonie; poți încerca să setezi o limită mai mică în setările aplicației.</string>
     <string name="members">Membri</string>
     <string name="conversation_name">Numele conversației</string>
     <string name="conversation_details">Detaliile conversației</string>
@@ -98,7 +94,6 @@
     <string name="blocked_keywords">Cuvinte cheie blocate</string>
     <string name="manage_blocked_keywords">Gestionează cuvintele cheie blocate</string>
     <string name="add_a_blocked_keyword">Adaugă un cuvânt cheie blocat</string>
-    <string name="faq_3_text">Da, poți programa mesajele care urmează să fie trimise în viitor, apăsând lung butonul Trimite și alegând data și ora dorită.</string>
     <string name="send_on_enter">Trimite mesaj apăsând Enter</string>
     <string name="not_blocking_keywords">Nu blochezi niciun cuvânt cheie. Poți adăuga cuvinte cheie aici pentru a bloca toate mesajele care le conțin.</string>
     <string name="unable_to_save_message">Nu se poate salva mesajul în baza de date de telefonie</string>
@@ -114,7 +109,6 @@
     <string name="carrier_send_error">Nu s-a putut trimite mesajul, eroare de operator</string>
     <string name="unknown_error_occurred_sending_message">Nu s-a putut trimite mesajul, cod de eroare: %d</string>
     <string name="sim_card_not_available">Cartela SIM nu este disponibilă</string>
-    <string name="faq_3_title">Aplicația acceptă mesajele programate?</string>
     <string name="archive">Arhivează</string>
     <string name="empty_archive_confirmation">Sigur dorești să golești arhiva? Toate conversațiile arhivate se vor pierde definitiv.</string>
     <string name="cancel_schedule_send">Anulează trimiterea programată</string>
@@ -123,6 +117,4 @@
     <string name="keywords">Cuvinte cheie</string>
     <string name="export_blocked_keywords">Exportă cuvintele cheie blocate</string>
     <string name="import_blocked_keywords">Importă cuvintele cheie blocate</string>
-    <string name="faq_4_title">De ce răspunsurile la mesajele mele de grup apar ca mesaje texte individuale către destinatari?</string>
-    <string name="faq_4_text">Trebuie să activezi „Trimite mesaje de grup ca MMS” în setările aplicației. Acest lucru va asigura că mesajele de grup sunt trimise ca MMS adecvat, permițând tuturor participanților să vadă răspunsurile celuilalt.</string>
 </resources>

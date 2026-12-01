@@ -111,18 +111,10 @@
     <string name="attachment_sized_exceeds_max_limit">La dimensione dell\'allegato supera il limite massimo degli MMS</string>
     <string name="sim_card_not_available">Carta SIM non disponibile</string>
     <string name="couldnt_download_mms">Non è stato possibile scaricare MMS</string>
-    <string name="faq_1_title">Perché l\'applicazione richiede l\'accesso ad internet\?</string>
-    <string name="faq_1_text">Purtroppo è necessario per poter inviare gli allegati degli MMS. Non essere in grado di inviare gli MMS sarebbe un grosso svantaggio in confronto ad altre applicazioni, quindi abbiamo deciso di intraprendere questa strada. Ad ogni modo, come sempre, non ci sono pubblicità o tracciamenti, internet è utilizzato soltanto per l\'invio degli MMS.</string>
-    <string name="faq_2_title">L\'altro capo non riceve i miei MMS, c\'è qualcosa che posso fare\?</string>
-    <string name="faq_2_text">La dimensione degli MMS è limitata dai vettori, puoi provare a impostare un limite più piccolo nelle impostazioni dell\'app.</string>
-    <string name="faq_3_title">L\'app supporta i messaggi programmati\?</string>
-    <string name="faq_3_text">Sì, è possibile programmare l\'invio di messaggi in futuro premendo a lungo il pulsante Invia e scegliendo la data e l\'ora desiderate.</string>
     <string name="enable_custom_notifications">Abilitare le notifiche personalizzate</string>
     <string name="app_launcher_name">Messaggi</string>
     <string name="export_blocked_keywords">Esporta parole chiave bloccate</string>
     <string name="import_blocked_keywords">Importa parole chiave bloccate</string>
     <string name="keywords">Parole chiave</string>
     <string name="keep_conversations_archived">Mantieni le conversazioni archiviate</string>
-    <string name="faq_4_title">Perché le risposte ai miei messaggi di gruppo appaiono come messaggi individuali ai destinatari?</string>
-    <string name="faq_4_text">È necessario abilitare l\'opzione “Invia messaggi di gruppo come MMS” nelle impostazioni dell\'app. In questo modo i messaggi di gruppo verranno inviati come MMS, consentendo a tutti i partecipanti di vedere le risposte degli altri.</string>
 </resources>
